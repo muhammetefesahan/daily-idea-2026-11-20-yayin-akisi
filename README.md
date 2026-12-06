@@ -8,7 +8,7 @@ Aklıma bu geldi: canlı bir programda konuk röportajı iki dakika uzarsa ne ol
 
 ## Ben nasıl kullanıyorum?
 
-1. Klasörde `python3 -m http.server 8000` komutunu çalıştırıp tarayıcıda `http://localhost:8000` adresini açıyorum. (`?ornek` eklersem uydurma bir yayının ortası açılıyor.)
+1. `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor. (Adres çubuğundaki adresin sonuna `?ornek` eklersem uydurma bir yayının ortası açılıyor.)
 2. **Program** kartına başlangıcı, kesin bitişi ve bölümleri yazıyorum. Süreler `4:30` gibi. Esnek bölümlere en kısa ve en uzun sürelerini veriyorum; sabit bölümler hiç değişmiyor. Üstteki satır planın pencereye sığıp sığmadığını söylüyor.
 3. **Gecikme nasıl paylaşılsın?** kısmında iki yoldan birini seçiyorum: esnekliği oranında ya da eşit.
 4. **▶ Başlat** ile saati başlatıyorum, her bölüm bitince **⏭ Sonraki bölüm**e basıyorum. Yanlış basarsam **↶ Geri al** var.
@@ -18,6 +18,7 @@ Aklıma bu geldi: canlı bir programda konuk röportajı iki dakika uzarsa ne ol
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 - `core.mjs` bütün hesabı yapıyor, `app.mjs` sadece ekranı çiziyor.
 - **Durum:** yayın başlangıçta başlamış sayılıyor. Her "Sonraki" basışı o bölümün bitiş saatini kaydediyor. Şu anki bölüm son kayıttan beri sürüyor; geçen süresi kendi en kısa ve en uzun sınırından düşülüyor.
 - **Paylaştırma:** kalan pencere (kesin bitiş − şimdi), kalan bölümlere dağıtılıyor.

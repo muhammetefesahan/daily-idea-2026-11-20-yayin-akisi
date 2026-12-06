@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +7,105 @@
   <title>Yayın Akışı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--orange); }
+header p { margin: 6px 0 0; color: var(--soft); max-width: 920px; }
+main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; padding: 14px 28px 28px; align-items: start; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; }
+.iyi { color: var(--green); } .kotu { color: #ff8f86; } .uyari { color: var(--orange); }
+
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--orange); color: var(--ink); }
+button:hover:not(:disabled) { filter: brightness(1.12); }
+button:disabled { opacity: 0.4; cursor: default; }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+.kucuk { background: none; color: var(--soft); padding: 2px 6px; font-size: 16px; border-radius: 8px; }
+input, select { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px; width: 100%; min-width: 0; }
+input:disabled { opacity: 0.35; }
+input[type=checkbox], input[type=radio] { width: 18px; height: 18px; accent-color: var(--orange); margin: 0; }
+input:focus, select:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+input.hatali { border-color: var(--red); }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); min-width: 0; }
+label.satir { display: inline-flex; align-items: center; gap: 8px; }
+label.satir select { width: auto; padding: 4px 6px; }
+.izgara { display: grid; gap: 12px; }
+.izgara.uc { grid-template-columns: 1.6fr 1fr 1fr; }
+.dugmeler { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+
+.tablo-kap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; color: var(--soft); font-weight: 600; padding: 0 6px 6px 0; white-space: nowrap; }
+.bolumler { margin-top: 12px; min-width: 520px; }
+.bolumler td { padding: 3px 6px 3px 0; }
+.bolumler td:nth-child(2), .bolumler td:nth-child(4), .bolumler td:nth-child(5) { width: 72px; }
+.bolumler td:nth-child(2) input, .bolumler td:nth-child(4) input, .bolumler td:nth-child(5) input { text-align: right; }
+.bolumler td.orta { text-align: center; width: 54px; }
+.bolumler td.islem { white-space: nowrap; width: 56px; }
+.bolumler tr.gecti input.ad { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(201, 185, 160, 0.5); }
+
+.secenekler { display: grid; gap: 10px; }
+.secenek { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; cursor: pointer; }
+.secenek input { margin-top: 2px; flex: none; }
+.secenek b { color: var(--cream); }
+
+.ozet { border-color: var(--orange); }
+.ozet.kotu { border-color: #8a2a22; } .ozet.kotu .dev { color: #ff8f86; }
+.dev { font-size: 46px; font-weight: 800; color: var(--orange); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.dev small { font-size: 16px; color: var(--cream); font-weight: 600; margin-left: 4px; }
+.ilerleme { height: 8px; background: var(--ink); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-top: 12px; }
+.ilerleme i { display: block; height: 100%; background: var(--gold); }
+.kutular { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kutular div { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
+.kutular b { display: block; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
+.kutular span { font-size: 12px; color: var(--soft); }
+.saat { color: var(--soft); font-size: 13px; margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+.saat-ayar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 12px; }
+
+.cizelge { position: relative; height: 30px; background: var(--ink); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.cizelge i { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; box-shadow: inset -1px 0 0 var(--ink); }
+i.bitti { background: #5a4038; } i.simdi { background: var(--gold); } i.esnek { background: var(--orange); } i.sabit { background: #7d6e5c; }
+.cizelge .bitis-cizgisi { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--cream); margin-left: -1px; }
+.cizelge .simdi-cizgisi { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--teal); margin-left: -1px; }
+.cizelge-alt { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); margin-top: 4px; }
+.lejant { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--soft); margin: 6px 0 10px; }
+.lejant i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
+.akis td { padding: 7px 8px 7px 0; border-top: 1px solid var(--border); }
+.akis td:nth-child(n+3), .akis th:nth-child(n+3) { text-align: right; }
+.akis tr.bitti td { color: var(--soft); }
+.akis tr.simdi td { background: rgba(255, 207, 58, 0.1); }
+.akis tr.simdi td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+.akis tr.geride td:nth-child(6) { color: #ff8f86; font-weight: 700; }
+.artti { color: #ff8f86; } .azaldi { color: var(--orange); } .sifir { color: #5a4a40; }
+.rozet { display: inline-block; font-size: 10.5px; color: var(--soft); border: 1px solid var(--border); border-radius: 99px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
+
+@media (max-width: 1000px) {
+  header { padding: 18px 16px 4px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; }
+  .sag { display: contents; }
+  .sag .ozet { order: -2; }
+  .sag .ozet + .kart { order: -1; }
+}
+@media (max-width: 520px) {
+  .dev { font-size: 38px; }
+  .izgara.uc { grid-template-columns: 1fr 1fr; }
+  .izgara.uc label:first-child { grid-column: 1 / -1; }
+  .kutular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .akis { font-size: 13px; }
+  .akis th:nth-child(3), .akis td:nth-child(3), .akis th:nth-child(6), .akis td:nth-child(6) { display: none; }
+}
+</style>
 </head>
 <body>
   <header>
@@ -57,6 +156,416 @@
     </section>
   </main>
 
-  <script type="module" src="app.mjs"></script>
+  <script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Yayın Akışı: canlı bir programın bölümlerini, yayın tam saatinde bitsin diye yeniden paylaştırır.
+// Bir bölüm uzarsa sonraki esnek bölümler kısalır; erken biterse uzar. Sabit bölümlere (reklam, şarkı) dokunulmaz.
+// Bütün süreler saniye; saatler gece yarısından bu yana saniye.
+
+// ---------- Okuma / yazma ----------
+// "4:30" -> 270, "1:02:03" -> 3723, "90" -> 90 (düz sayı saniyedir). Geçersizse null.
+function sureOku(yazi) {
+  const s = String(yazi).trim();
+  if (/^\d+$/.test(s)) return +s;
+  const m = s.match(/^(\d+):([0-5]\d)(?::([0-5]\d))?$/);
+  if (!m) return null;
+  return m[3] === undefined ? +m[1] * 60 + +m[2] : +m[1] * 3600 + +m[2] * 60 + +m[3];
+}
+function sureYaz(sn, isaretli = false) {
+  const n = Math.round(sn);
+  const a = Math.abs(n);
+  const h = Math.floor(a / 3600), d = Math.floor((a % 3600) / 60), s = a % 60;
+  const govde = h ? `${h}:${String(d).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${d}:${String(s).padStart(2, '0')}`;
+  return (n < 0 ? '−' : isaretli ? '+' : '') + govde;
+}
+// "20:00" -> 72000, "20:00:30" -> 72030. Geçersizse null.
+function saatOku(yazi) {
+  const m = String(yazi).trim().match(/^([01]?\d|2[0-3])[:.]([0-5]\d)(?::([0-5]\d))?$/);
+  return m ? +m[1] * 3600 + +m[2] * 60 + (m[3] ? +m[3] : 0) : null;
+}
+function saatYaz(sn, saniyeli = true) {
+  const t = ((Math.floor(sn) % 86400) + 86400) % 86400;
+  const h = Math.floor(t / 3600), d = Math.floor((t % 3600) / 60), s = t % 60;
+  return `${String(h).padStart(2, '0')}:${String(d).padStart(2, '0')}${saniyeli ? ':' + String(s).padStart(2, '0') : ''}`;
+}
+
+// ---------- Paylaştırma ----------
+// parcalar: [{ sure, min, max }] (min ≤ sure ≤ max). Toplamı hedef olacak yeni süreler bulur.
+// kip 'oranli': her bölüm esneklik payı oranında kısalır/uzar (5 dakika esneyebilen, 1 dakika esneyebilenden 5 kat fazla).
+// kip 'esit': her esnek bölüm aynı saniye kadar kısalır/uzar; sınırına dayanan durur, kalan diğerlerine dağılır (su doldurma).
+// Dönüş: { sureler (tam saniye), artan } — artan > 0: o kadar saniye sığmıyor (hepsi en kısada bile taşıyor);
+// artan < 0: o kadar saniye boş kalıyor (hepsi en uzunda bile yetmiyor).
+function dagit(parcalar, hedef, kip = 'oranli') {
+  const plan = parcalar.reduce((a, p) => a + p.sure, 0);
+  const D = hedef - plan;                     // > 0 uzat, < 0 kısalt
+  const pay = parcalar.map(p => (D >= 0 ? p.max - p.sure : p.sure - p.min));
+  const topPay = pay.reduce((a, b) => a + b, 0);
+  const yon = Math.sign(D), ihtiyac = Math.abs(D);
+  let degisim;
+  if (ihtiyac === 0 || topPay === 0) degisim = parcalar.map(() => 0);
+  else if (ihtiyac >= topPay) degisim = pay.slice();
+  else if (kip === 'esit') degisim = suDoldur(pay, ihtiyac);
+  else degisim = pay.map(p => (p * ihtiyac) / topPay);
+  const ham = parcalar.map((p, i) => p.sure + yon * degisim[i]);
+  const ulasilan = Math.min(ihtiyac, topPay);
+  const sureler = tamYuvarla(ham, Math.round(plan + yon * ulasilan), parcalar.map(p => p.min), parcalar.map(p => p.max));
+  return { sureler, artan: Math.round(yon * (ulasilan - ihtiyac)) + 0 };   // + 0: −0 çıkmasın
+}
+
+// Herkese aynı miktar, ama kimse kendi payını aşamaz: seviye L öyle ki Σ min(pay_i, L) = ihtiyac
+function suDoldur(pay, ihtiyac) {
+  const sirali = pay.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
+  let kalan = ihtiyac, kisi = pay.filter(p => p > 0).length;
+  const sonuc = pay.map(() => 0);
+  let L = 0;
+  for (const [p] of sirali) {
+    if (p <= 0) continue;
+    if ((p - L) * kisi >= kalan) { L += kalan / kisi; kalan = 0; break; }
+    kalan -= (p - L) * kisi; L = p; kisi--;
+  }
+  for (let i = 0; i < pay.length; i++) sonuc[i] = Math.min(pay[i], L);
+  return sonuc;
+}
+
+// Ondalıklı süreleri tam saniyeye çevirir; toplam tam olarak 'toplam' olur, sınırlar korunur (en büyük kalan yöntemi).
+function tamYuvarla(degerler, toplam, alt, ust) {
+  const taban = degerler.map((v, i) => Math.max(alt[i], Math.min(ust[i], Math.floor(v + 1e-9))));
+  let fark = toplam - taban.reduce((a, b) => a + b, 0);
+  const sira = degerler.map((v, i) => [v - Math.floor(v + 1e-9), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let tur = 0; fark > 0 && tur < 3; tur++) {
+    for (const [, i] of sira) { if (fark <= 0) break; if (taban[i] < ust[i]) { taban[i]++; fark--; } }
+  }
+  for (let tur = 0; fark < 0 && tur < 3; tur++) {
+    for (const [, i] of [...sira].reverse()) { if (fark >= 0) break; if (taban[i] > alt[i]) { taban[i]--; fark++; } }
+  }
+  return taban;
+}
+
+// ---------- Plan kontrolü ----------
+// bolum: { ad, sure, esnek (bool), min, max }. Sabit bölümde min = max = sure sayılır.
+function sinirlar(b) {
+  if (!b.esnek) return { sure: b.sure, min: b.sure, max: b.sure };
+  const min = Math.min(b.min ?? b.sure, b.sure), max = Math.max(b.max ?? b.sure, b.sure);
+  return { sure: b.sure, min: Math.max(0, min), max };
+}
+function planOzet(program) {
+  const s = program.bolumler.map(sinirlar);
+  const pencere = program.bitis - program.baslangic;
+  const top = k => s.reduce((a, b) => a + b[k], 0);
+  return { pencere, plan: top('sure'), enKisa: top('min'), enUzun: top('max'), fark: top('sure') - pencere };
+}
+
+// ---------- Canlı durum ----------
+// program: { baslangic, bitis, bolumler }. kayit: biten her bölümün bitiş saati (artan). simdi: şu anki saat.
+// Yayın baslangic'ta başlamış sayılır. Şu anki bölüm, kayıttaki son bitişten bu yana sürüyor.
+function durum(program, kayitHam, simdi, kip = 'oranli') {
+  const { baslangic, bitis, bolumler } = program;
+  const kayit = kayitHam.map(Math.round);   // tam saniye: kesirli saniyeler "0:00 geç" gibi hayalet sapmalar doğurmasın
+  const n = bolumler.length;
+  const basladi = simdi >= baslangic || kayit.length > 0;
+  const bitenler = kayit.slice(0, n).map((son, i) => {
+    const bas = i === 0 ? baslangic : kayit[i - 1];
+    return { i, ad: bolumler[i].ad, plan: bolumler[i].sure, gercek: son - bas, fark: son - bas - bolumler[i].sure, bas, son };
+  });
+  const k = bitenler.length;
+  if (k >= n) {
+    const son = kayit[n - 1];
+    return { asama: 'bitti', bitenler, gelecek: [], tahminiBitis: son, sapma: son - bitis, artan: 0 };
+  }
+  const simdikiBas = k === 0 ? baslangic : kayit[k - 1];
+  const an = basladi ? Math.max(simdi, simdikiBas) : baslangic;
+  const gecen = basladi ? Math.max(0, Math.floor(an - simdikiBas)) : 0;
+
+  // Kalan bölümler: şu anki bölümün kalan kısmı + sonrakiler
+  const parcalar = bolumler.slice(k).map((b, j) => {
+    const s = sinirlar(b);
+    if (j > 0) return s;
+    return { sure: Math.max(0, s.sure - gecen), min: Math.max(0, s.min - gecen), max: Math.max(0, s.max - gecen) };
+  });
+  const kalanPencere = Math.max(0, bitis - (simdikiBas + gecen));
+  const { sureler, artan } = dagit(parcalar, kalanPencere, kip);
+
+  let t = simdikiBas + gecen;
+  const gelecek = [];
+  // Geri sayım: her bölümün "en geç başlama" saati — sonraki her şey en kısa haline inse bile tam bitişe yetişmek için
+  const minler = parcalar.map(p => p.min);
+  let sondanMin = 0;
+  const enGec = new Array(parcalar.length);
+  for (let j = parcalar.length - 1; j >= 0; j--) { sondanMin += minler[j]; enGec[j] = bitis - sondanMin; }
+  for (let j = 0; j < parcalar.length; j++) {
+    const b = bolumler[k + j];
+    const yeni = j === 0 ? gecen + sureler[0] : sureler[j];
+    gelecek.push({
+      i: k + j, ad: b.ad, esnek: !!b.esnek, plan: b.sure, yeni, fark: yeni - b.sure,
+      baslar: j === 0 ? simdikiBas : t, biter: (j === 0 ? simdikiBas : t) + yeni,
+      enGec: j === 0 ? null : enGec[j],
+      tasiyor: j === 0 && gecen > sinirlar(b).max,
+    });
+    t = (j === 0 ? simdikiBas : t) + yeni;
+  }
+  const tahminiBitis = t;   // sığmayan kısım (artan) zaten bölümlerin içinde: hepsi en kısada ve yine de geç bitiyor
+  const simdiki = gelecek[0];
+  return {
+    asama: basladi ? 'canli' : 'once',
+    bitenler, gelecek, simdiki: { ...simdiki, gecen, kalan: simdiki.yeni - gecen },
+    tahminiBitis, sapma: tahminiBitis - bitis, artan,
+  };
+}
+
+// ---------- Uydurma örnek: bir saatlik canlı müzik programı ----------
+const ORNEK = {
+  ad: 'Cuma Gecesi Canlı',
+  baslangic: 20 * 3600,
+  bitis: 20 * 3600 + 50 * 60,
+  bolumler: [
+    { ad: 'Açılış jeneriği', sure: 60, esnek: false },
+    { ad: 'Sunucu karşılama', sure: 150, esnek: true, min: 60, max: 240 },
+    { ad: '1. sahne: grup performansı', sure: 255, esnek: false },
+    { ad: 'Konuk röportajı', sure: 420, esnek: true, min: 180, max: 540 },
+    { ad: 'Reklam arası', sure: 180, esnek: false },
+    { ad: '2. sahne: akustik', sure: 230, esnek: false },
+    { ad: 'Seyirci soruları', sure: 300, esnek: true, min: 60, max: 420 },
+    { ad: '3. sahne: yeni şarkı', sure: 245, esnek: false },
+    { ad: 'Sohbet', sure: 460, esnek: true, min: 120, max: 600 },
+    { ad: 'Reklam arası', sure: 180, esnek: false },
+    { ad: 'Final sahnesi', sure: 330, esnek: false },
+    { ad: 'Teşekkür ve kapanış', sure: 150, esnek: true, min: 60, max: 210 },
+    { ad: 'Kapanış jeneriği', sure: 40, esnek: false },
+  ],
+};
+// Örnek kayıt: karşılama 40 sn, röportaj 2 dakika uzamış; şimdi reklam arası sürüyor
+const ORNEK_KAYIT = (() => {
+  const b = ORNEK.bolumler, s = ORNEK.baslangic;
+  const gercek = [62, 190, 255, 540];
+  const k = []; let t = s;
+  for (const g of gercek) { t += g; k.push(t); }
+  return k;
+})();
+const ORNEK_SAAT = ORNEK_KAYIT[3] + 75;
+
+return { ORNEK, ORNEK_KAYIT, ORNEK_SAAT, dagit, durum, planOzet, saatOku, saatYaz, sinirlar, suDoldur, sureOku, sureYaz, tamYuvarla };
+})();
+// ---- app.mjs ----
+const { sureOku, sureYaz, saatOku, saatYaz, sinirlar, planOzet, durum, ORNEK, ORNEK_KAYIT, ORNEK_SAAT } = __core;
+
+const $ = id => document.getElementById(id);
+const ANAHTAR = 'yayin-akisi-v1';
+const kacama = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// program: { ad, baslangic, bitis, bolumler }, canli: { kayit, saat, hiz, calisiyor, gercekSaat }, kip
+let program = structuredClone(ORNEK);
+let canli = { kayit: [], saat: null, hiz: 1, calisiyor: false, gercekSaat: false };
+let kip = 'oranli';
+let ref = Date.now();   // canli.saat'in ölçüldüğü an
+
+function kaydet() {
+  try { localStorage.setItem(ANAHTAR, JSON.stringify({ program, canli: { ...canli, calisiyor: false, saat: simdi() }, kip })); } catch { /* özel pencere */ }
+}
+function yukle() {
+  try {
+    const d = JSON.parse(localStorage.getItem(ANAHTAR) || 'null');
+    if (!d?.program?.bolumler?.length) return;
+    const sn = x => (Number.isInteger(x) && x >= 0 && x < 86400 * 2 ? x : null);
+    const bolumler = d.program.bolumler.slice(0, 60).map(b => ({
+      ad: String(b.ad ?? 'Bölüm').slice(0, 60), sure: sn(b.sure) ?? 60, esnek: !!b.esnek,
+      min: sn(b.min) ?? undefined, max: sn(b.max) ?? undefined,
+    }));
+    const bas = sn(d.program.baslangic) ?? ORNEK.baslangic;
+    program = { ad: String(d.program.ad ?? '').slice(0, 40), baslangic: bas, bitis: Math.max(bas + 60, sn(d.program.bitis) ?? bas + 3600), bolumler };
+    const k = Array.isArray(d.canli?.kayit) ? d.canli.kayit.filter(x => typeof x === 'number' && isFinite(x)).slice(0, bolumler.length) : [];
+    canli = { kayit: k, saat: typeof d.canli?.saat === 'number' ? d.canli.saat : null, hiz: [1, 10, 60].includes(d.canli?.hiz) ? d.canli.hiz : 1, calisiyor: false, gercekSaat: !!d.canli?.gercekSaat };
+    if (d.kip === 'esit') kip = 'esit';
+  } catch { /* bozuk kayıt */ }
+}
+
+// ---------- Saat ----------
+function duvarSaati() { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000; }
+function simdi() {
+  if (canli.gercekSaat) return duvarSaati();
+  if (canli.saat === null) return program.baslangic;
+  return canli.calisiyor ? canli.saat + ((Date.now() - ref) / 1000) * canli.hiz : canli.saat;
+}
+function saatiDondur() { canli.saat = simdi(); ref = Date.now(); }
+
+// ---------- Program tablosu ----------
+function programCiz() {
+  $('ad').value = program.ad;
+  $('baslangic').value = saatYaz(program.baslangic, program.baslangic % 60 !== 0);
+  $('bitis').value = saatYaz(program.bitis, program.bitis % 60 !== 0);
+  document.querySelectorAll('input[name=kip]').forEach(r => { r.checked = r.value === kip; });
+  const tb = $('bolumler');
+  tb.innerHTML = '';
+  program.bolumler.forEach((b, i) => {
+    const s = sinirlar(b);
+    const tr = document.createElement('tr');
+    tr.className = i < canli.kayit.length ? 'gecti' : '';
+    tr.innerHTML = `<td><input class="ad" maxlength="60" value="${kacama(b.ad)}" aria-label="${i + 1}. bölümün adı"></td>
+      <td><input class="sure" inputmode="numeric" value="${sureYaz(b.sure)}" aria-label="${i + 1}. bölümün süresi"></td>
+      <td class="orta"><input type="checkbox" class="esnek" ${b.esnek ? 'checked' : ''} aria-label="${i + 1}. bölüm esnek mi"></td>
+      <td><input class="min" inputmode="numeric" value="${sureYaz(s.min)}" ${b.esnek ? '' : 'disabled'} aria-label="${i + 1}. bölüm en kısa"></td>
+      <td><input class="max" inputmode="numeric" value="${sureYaz(s.max)}" ${b.esnek ? '' : 'disabled'} aria-label="${i + 1}. bölüm en uzun"></td>
+      <td class="islem"><button class="kucuk yukari" aria-label="${i + 1}. bölümü yukarı al" ${i === 0 ? 'disabled' : ''}>↑</button><button class="kucuk sil" aria-label="${i + 1}. bölümü sil" ${program.bolumler.length <= 1 ? 'disabled' : ''}>×</button></td>`;
+    const q = c => tr.querySelector(c);
+    q('.ad').oninput = e => { b.ad = e.target.value.trim() || `Bölüm ${i + 1}`; degisti(false); };
+    const sureAlani = (alan, uygula) => {
+      q(alan).oninput = e => {
+        const v = sureOku(e.target.value);
+        const iyi = v !== null && v <= 6 * 3600;
+        e.target.classList.toggle('hatali', !iyi);
+        if (iyi) { uygula(v); degisti(false); }
+      };
+      q(alan).onchange = () => programCiz();   // odaktan çıkınca düzgün biçimde yeniden yaz
+    };
+    sureAlani('.sure', v => { b.sure = v; });
+    sureAlani('.min', v => { b.min = v; });
+    sureAlani('.max', v => { b.max = v; });
+    q('.esnek').onchange = e => {
+      b.esnek = e.target.checked;
+      if (b.esnek && b.min === undefined) { b.min = Math.round(b.sure * 0.5); b.max = Math.round(b.sure * 1.5); }
+      degisti(true);
+    };
+    q('.yukari').onclick = () => { [program.bolumler[i - 1], program.bolumler[i]] = [program.bolumler[i], program.bolumler[i - 1]]; degisti(true); };
+    q('.sil').onclick = () => { program.bolumler.splice(i, 1); canli.kayit = canli.kayit.slice(0, program.bolumler.length); degisti(true); };
+    tb.append(tr);
+  });
+}
+function degisti(tablo) { kaydet(); if (tablo) programCiz(); ciz(); }
+
+$('ad').oninput = () => { program.ad = $('ad').value; degisti(false); };
+for (const alan of ['baslangic', 'bitis']) {
+  $(alan).oninput = () => {
+    const v = saatOku($(alan).value);
+    $(alan).classList.toggle('hatali', v === null);
+    if (v === null) return;
+    const bas = saatOku($('baslangic').value), bit = saatOku($('bitis').value);
+    if (bas === null || bit === null) return;
+    program.baslangic = bas;
+    program.bitis = bit > bas ? bit : bit + 86400;   // gece yarısını geçen yayın
+    degisti(false);
+  };
+}
+$('bolumEkle').onclick = () => { program.bolumler.push({ ad: `Bölüm ${program.bolumler.length + 1}`, sure: 180, esnek: true, min: 60, max: 300 }); degisti(true); };
+$('ornek').onclick = () => { program = structuredClone(ORNEK); canli = { kayit: [], saat: null, hiz: 1, calisiyor: false, gercekSaat: false }; degisti(true); };
+document.querySelectorAll('input[name=kip]').forEach(r => { r.onchange = () => { kip = r.value; degisti(false); }; });
+
+// ---------- Canlı kart ----------
+let sonAnahtar = '';
+function canliCiz(d) {
+  const kart = $('canli');
+  if (!$('canliUst')) kart.innerHTML = '<div id="canliUst"></div><div id="canliAlt"></div>';
+  const ust = $('canliUst');
+  const saat = simdi();
+  const sapmaYazi = d.sapma === 0 ? '<b class="iyi">Tam saatinde bitiyor</b>'
+    : d.sapma > 0 ? `<b class="kotu">${sureYaz(d.sapma)} geç bitecek</b> — esnek bölümlerin hepsi en kısada bile yetmiyor`
+      : `<b class="uyari">${sureYaz(-d.sapma)} erken bitecek</b> — esnek bölümlerin hepsi en uzunda bile doldurmuyor`;
+  const dugmeler = `<div class="dugmeler">
+      ${d.asama === 'bitti' ? '' : canli.saat === null && !canli.gercekSaat ? '<button id="baslat">▶ Başlat</button>' : `<button id="sonraki">⏭ Sonraki bölüm</button>`}
+      ${!canli.gercekSaat && canli.saat !== null && d.asama !== 'bitti' ? `<button id="duraklat" class="ikinci">${canli.calisiyor ? '⏸ Durdur' : '▶ Devam'}</button>` : ''}
+      <button id="geriAl" class="ikinci" ${canli.kayit.length ? '' : 'disabled'}>↶ Geri al</button>
+      <button id="sifirla" class="ikinci">Sıfırla</button>
+    </div>
+    <div class="saat-ayar">
+      <label class="satir"><input type="checkbox" id="gercekSaat" ${canli.gercekSaat ? 'checked' : ''}> Gerçek saati kullan</label>
+      ${canli.gercekSaat ? '' : `<label class="satir">Prova hızı <select id="hiz">${[1, 10, 60].map(h => `<option value="${h}" ${canli.hiz === h ? 'selected' : ''}>×${h}</option>`).join('')}</select></label>`}
+    </div>`;
+  const saatSatiri = `<p class="saat">🕒 ${saatYaz(saat)}${canli.gercekSaat ? '' : canli.saat === null ? ' · prova saati' : canli.calisiyor ? ` · prova ×${canli.hiz}` : ' · durdu'}</p>`;
+  const toplamFark = d.bitenler.reduce((a, b) => a + b.fark, 0);
+  if (d.asama === 'bitti') {
+    kart.className = 'kart ozet' + (d.sapma > 0 ? ' kotu' : '');
+    ust.innerHTML = `<h2>${kacama(program.ad || 'Program')} bitti</h2>
+      <div class="dev">${d.sapma === 0 ? 'Tam saatinde 🎉' : d.sapma > 0 ? `${sureYaz(d.sapma)} geç` : `${sureYaz(-d.sapma)} erken`}</div>
+      <p class="not">Son bölüm ${saatYaz(d.tahminiBitis)}'da bitti; kesin bitiş ${saatYaz(program.bitis)} idi.</p>`;
+  } else {
+    const s = d.simdiki;
+    const once = d.asama === 'once';
+    kart.className = 'kart ozet' + (s.tasiyor || d.sapma > 0 ? ' kotu' : '');
+    ust.innerHTML = `<h2>${once ? 'Yayın başlamadı' : `Şu an: ${kacama(s.ad)}`}</h2>
+      <div class="dev">${once ? saatYaz(program.baslangic, false) : s.tasiyor ? `+${sureYaz(s.gecen - sinirlar(program.bolumler[s.i]).max)}` : sureYaz(s.kalan)} <small>${once ? 'başlıyor' : s.tasiyor ? 'süresini aştı, kalanlardan kesiliyor' : 'kaldı'}</small></div>
+      ${once ? '' : `<div class="ilerleme"><i style="width:${Math.min(100, (s.gecen / Math.max(1, s.yeni)) * 100).toFixed(1)}%"></i></div>`}
+      <div class="kutular">
+        <div><b>${sapmaYazi.startsWith('<b class="iyi">') ? '✓' : sureYaz(d.sapma, true)}</b><span>yayın sonu</span></div>
+        <div><b>${sureYaz(toplamFark, true)}</b><span>şimdiye kadarki sapma</span></div>
+        <div><b>${once ? program.bolumler[0]?.ad ? kacama(program.bolumler[0].ad) : '—' : d.gelecek[1] ? kacama(d.gelecek[1].ad) : 'son bölüm'}</b><span>${once ? 'ilk bölüm' : 'sıradaki'}</span></div>
+      </div>
+      <p class="not">${sapmaYazi}.</p>`;
+  }
+  ust.innerHTML += saatSatiri;
+  // Düğmeleri sadece durum değişince yeniden kur: her çeyrek saniyede kurarsam basılı tutulan tıklama kaybolur
+  const anahtar = [d.asama, canli.calisiyor, canli.gercekSaat, canli.saat === null, canli.kayit.length, canli.hiz].join('|');
+  if (anahtar === sonAnahtar) return;
+  sonAnahtar = anahtar;
+  $('canliAlt').innerHTML = dugmeler;
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+  on('baslat', () => { canli.saat = program.baslangic; ref = Date.now(); canli.calisiyor = true; degisti(true); dongu(); });
+  on('sonraki', () => { if (canli.kayit.length < program.bolumler.length) { canli.kayit.push(Math.round(Math.max(simdi(), canli.kayit.at(-1) ?? program.baslangic))); degisti(true); } });
+  on('duraklat', () => { saatiDondur(); canli.calisiyor = !canli.calisiyor; degisti(false); dongu(); });
+  on('geriAl', () => { canli.kayit.pop(); degisti(true); });
+  on('sifirla', () => { canli = { ...canli, kayit: [], saat: null, calisiyor: false }; degisti(true); });
+  const g = $('gercekSaat'); if (g) g.onchange = () => { canli.gercekSaat = g.checked; if (!g.checked) { canli.saat = duvarSaati(); ref = Date.now(); } degisti(false); dongu(); };
+  const h = $('hiz'); if (h) h.onchange = () => { saatiDondur(); canli.hiz = +h.value; degisti(false); };
+}
+
+// ---------- Akış tablosu ve çizelge ----------
+function akisCiz(d) {
+  const satirlar = [
+    ...d.bitenler.map(b => ({ ...b, durum: 'bitti', yeni: b.gercek, baslar: b.bas })),
+    ...d.gelecek.map((g, j) => ({ ...g, durum: j === 0 && d.asama !== 'once' ? 'simdi' : 'gelecek' })),
+  ];
+  const farkYaz = f => (f === 0 ? '<span class="sifir">—</span>' : `<span class="${f > 0 ? 'artti' : 'azaldi'}">${sureYaz(f, true)}</span>`);
+  $('akis').innerHTML = `<thead><tr><th>Başlar</th><th>Bölüm</th><th>Plan</th><th>Şimdi</th><th>Fark</th><th>En geç</th></tr></thead><tbody>`
+    + satirlar.map(r => {
+      const geride = r.durum === 'gelecek' && r.enGec !== null && r.baslar > r.enGec;
+      return `<tr class="${r.durum}${geride ? ' geride' : ''}">
+        <td>${saatYaz(r.baslar)}</td>
+        <td>${r.durum === 'simdi' ? '▶ ' : ''}${kacama(r.ad)}${r.esnek === false || (r.durum === 'bitti' && !program.bolumler[r.i]?.esnek) ? '<span class="rozet">sabit</span>' : ''}</td>
+        <td>${sureYaz(r.plan)}</td>
+        <td><b>${sureYaz(r.yeni)}</b></td>
+        <td>${farkYaz(r.durum === 'bitti' ? r.fark : r.yeni - r.plan)}</td>
+        <td>${r.durum === 'gelecek' && r.enGec !== null ? saatYaz(r.enGec, false) : ''}</td></tr>`;
+    }).join('') + '</tbody>';
+
+  // Yatay çizelge: her bölüm genişliği süresi kadar; kesin bitiş çizgisi
+  const bas = program.baslangic;
+  const son = Math.max(program.bitis, d.tahminiBitis, ...satirlar.map(r => r.baslar + r.yeni));
+  const yuzde = t => ((t - bas) / (son - bas)) * 100;
+  const parcalar = satirlar.map(r => {
+    const sinif = r.durum === 'bitti' ? 'bitti' : r.durum === 'simdi' ? 'simdi' : r.esnek ? 'esnek' : 'sabit';
+    return `<i class="${sinif}" style="left:${yuzde(r.baslar).toFixed(3)}%;width:${Math.max(0.2, yuzde(r.baslar + r.yeni) - yuzde(r.baslar)).toFixed(3)}%" title="${kacama(r.ad)} · ${sureYaz(r.yeni)}"></i>`;
+  }).join('');
+  const an = simdi();
+  $('cizelge').innerHTML = `<div class="cizelge">${parcalar}
+      <b class="bitis-cizgisi" style="left:${yuzde(program.bitis).toFixed(3)}%"></b>
+      ${d.asama === 'canli' ? `<b class="simdi-cizgisi" style="left:${Math.min(100, yuzde(an)).toFixed(3)}%"></b>` : ''}
+    </div>
+    <div class="cizelge-alt"><span>${saatYaz(bas, false)}</span><span>kesin bitiş ${saatYaz(program.bitis, false)}</span></div>
+    <div class="lejant"><span><i class="bitti"></i>bitti</span><span><i class="simdi"></i>şu an</span><span><i class="esnek"></i>esnek</span><span><i class="sabit"></i>sabit</span></div>`;
+}
+
+function ciz() {
+  const o = planOzet(program);
+  $('planOzet').innerHTML = `Pencere ${sureYaz(o.pencere)} · plan ${sureYaz(o.plan)}${o.fark ? ` (<b class="${o.fark > 0 ? 'kotu' : 'uyari'}">${sureYaz(Math.abs(o.fark))} ${o.fark > 0 ? 'uzun' : 'kısa'}</b>)` : ' (tam)'} · esnekliklerle ${sureYaz(o.enKisa)} ile ${sureYaz(o.enUzun)} arası.`
+    + (o.enKisa > o.pencere ? ' <b class="kotu">En kısa haliyle bile sığmıyor.</b>' : o.enUzun < o.pencere ? ' <b class="uyari">En uzun haliyle bile doldurmuyor.</b>' : '');
+  // Prova saati hiç başlatılmadıysa yayın daha başlamamış sayılır
+  const d = durum(program, canli.kayit, canli.saat === null && !canli.gercekSaat ? program.baslangic - 1 : simdi(), kip);
+  canliCiz(d);
+  akisCiz(d);
+}
+
+// Saat çalışırken ekranı her çeyrek saniyede tazele
+let zamanlayici = 0;
+function dongu() {
+  clearInterval(zamanlayici);
+  if (canli.calisiyor || canli.gercekSaat) zamanlayici = setInterval(ciz, 250);
+}
+
+// ---------- Başlangıç ----------
+if (new URLSearchParams(location.search).has('ornek')) {
+  canli = { kayit: ORNEK_KAYIT.slice(), saat: ORNEK_SAAT, hiz: 1, calisiyor: false, gercekSaat: false };
+} else yukle();
+programCiz();
+ciz();
+dongu();
+</script>
 </body>
 </html>
